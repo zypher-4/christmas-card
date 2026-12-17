@@ -1,0 +1,4 @@
+# Keep the unprocessed, metadata-bearing originals local.
+/photos/*.png
+.DS_Store
+__pycache__/

@@ -20,6 +20,7 @@
   <link rel="preload" as="image" href="./back.png">
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
+  <script src="./album.js" defer></script>
 </head>
 <body>
   <div class="atmosphere" aria-hidden="true">
@@ -38,12 +39,12 @@
     <div class="scene">
       <div class="envelope-body" aria-hidden="true"><div class="lining"></div></div>
       <div class="card-lift">
-        <button class="card" type="button" aria-label="Show the back of the Christmas card" aria-hidden="true" disabled>
-          <span class="card-turn">
-            <span class="card-face card-front" aria-hidden="false"><img src="./front.jpg" width="2160" height="3840" alt="Christmas card front: a tree of photographs of friends on a burgundy background, with the words ‘tis’ the season’." fetchpriority="high" decoding="async" draggable="false"></span>
-            <span class="card-face card-back" aria-hidden="true"><img src="./back.png" width="2880" height="4320" alt="Christmas card back: evergreen trees, a ‘Wishing you a Merry Christmas!’ greeting, and friends’ names." decoding="async" draggable="false"></span>
-          </span>
-        </button>
+        <div class="card" role="group" aria-label="Christmas card" aria-hidden="true" inert>
+          <div class="card-turn">
+            <div class="card-face card-front" aria-hidden="false"><div class="front-artwork"><img src="./front.jpg" width="2160" height="3840" alt="Christmas card front: a tree of ten photographs of friends on a burgundy background, with the words ‘tis’ the season’." fetchpriority="high" decoding="async" draggable="false"><svg class="photo-hotspots" viewBox="0 0 2160 3840" aria-label="Photographs in the Christmas card"></svg></div></div>
+            <div class="card-face card-back" aria-hidden="true"><img src="./back.png" width="2880" height="4320" alt="Christmas card back: evergreen trees, a ‘Wishing you a Merry Christmas!’ greeting, and friends’ names." decoding="async" draggable="false"></div>
+          </div>
+        </div>
       </div>
       <div class="envelope-pocket" aria-hidden="true"><div class="fold fold-left"></div><div class="fold fold-right"></div><div class="fold fold-bottom"></div><span class="envelope-note">Just for you</span><span class="envelope-rule"></span></div>
       <div class="flap-hinge" aria-hidden="true"><div class="flap-front"></div><div class="flap-back"></div></div>
@@ -52,9 +53,24 @@
       <button class="open-envelope" type="button" aria-label="Open your Christmas card"></button>
     </div>
     <div class="opening-caption"><span class="tiny-star" aria-hidden="true">✧</span><p class="open-prompt">A small surprise, waiting inside.</p><span class="tap-label">Tap to open</span></div>
-    <div class="viewing-controls" hidden><p class="flip-hint" aria-hidden="true">Tap the card to turn it over <span>↻</span></p><button class="replay" type="button"><span aria-hidden="true">↶</span> Open it again</button></div>
+    <div class="viewing-controls" hidden>
+      <p class="album-hint">Tap a photo to relive the memory.</p>
+      <div class="card-actions"><button class="flip-control" type="button" aria-label="Show the back of the card"><span aria-hidden="true">↻</span> Flip card</button><button class="replay" type="button"><span aria-hidden="true">↶</span> Open it again</button></div>
+    </div>
     <p class="status sr-only" role="status" aria-live="polite"></p>
     <noscript><p class="no-script">Enable JavaScript to open your card, or view the <a href="./front.jpg">front</a> and <a href="./back.png">back</a>.</p></noscript>
   </main>
+  <dialog class="photo-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-help">
+    <h2 id="viewer-title" class="sr-only">Christmas memories</h2>
+    <header class="viewer-header"><span class="viewer-caption" aria-hidden="true">A moment to remember</span><button class="viewer-close" type="button" aria-label="Close photograph">×</button></header>
+    <div class="photo-stage" aria-label="Photograph. Pinch or double tap to zoom; drag to pan when zoomed.">
+      <img class="viewer-image" alt="" draggable="false" hidden>
+      <p class="photo-loading" role="status" hidden>Bringing this memory closer…</p>
+      <div class="photo-error" role="alert" hidden><p>This memory couldn’t load.</p><button class="photo-retry" type="button">Try again</button></div>
+    </div>
+    <button class="photo-prev viewer-arrow" type="button" aria-label="Previous photograph">‹</button>
+    <button class="photo-next viewer-arrow" type="button" aria-label="Next photograph">›</button>
+    <footer class="viewer-footer"><p class="photo-counter" role="status" aria-live="polite" aria-atomic="true">1 / 10</p><div class="zoom-controls" role="group" aria-label="Photograph zoom"><button class="zoom-out" type="button" aria-label="Zoom out">−</button><button class="zoom-reset" type="button" aria-label="Reset photograph zoom">100%</button><button class="zoom-in" type="button" aria-label="Zoom in">+</button></div><p id="viewer-help">Swipe to explore · Pinch or double tap to zoom</p></footer>
+  </dialog>
 </body>
 </html>
