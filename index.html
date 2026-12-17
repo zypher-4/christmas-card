@@ -22,43 +22,37 @@
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="ambient ambient-left"></div><div class="ambient ambient-right"></div>
+    <svg class="greenery greenery-left" viewBox="0 0 360 520"></svg>
+    <svg class="greenery greenery-right" viewBox="0 0 360 520"></svg>
+    <svg class="light-wire" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M-20 25 Q360 240 720 75 T1460 30"/></svg>
+    <div class="lights"></div><div class="bokeh"></div><div class="snow"></div>
+    <div class="vignette"></div><div class="border"></div>
+  </div>
   <main class="experience" data-state="closed">
     <header class="invitation">
-      <span class="ornament" aria-hidden="true">✧</span>
-      <h1>A Christmas card for you</h1>
-      <p>Tap to open.</p>
+      <p class="eyebrow"><span></span> A little moment of magic <span></span></p>
+      <h1>A Christmas card<br><em>for you.</em></h1>
     </header>
-
     <div class="scene">
-      <div class="envelope" aria-hidden="true">
-        <div class="envelope-lining"></div>
-        <div class="envelope-flap"></div>
-      </div>
-
+      <div class="envelope-body" aria-hidden="true"><div class="lining"></div></div>
       <div class="card-lift">
         <button class="card" type="button" aria-label="Show the back of the Christmas card" aria-hidden="true" disabled>
           <span class="card-turn">
-            <span class="card-face card-front" aria-hidden="false">
-              <img src="./front.jpg" width="2160" height="3840" alt="Christmas card front: a tree of photographs of friends on a burgundy background, with the words ‘tis’ the season’." fetchpriority="high" decoding="async" draggable="false">
-            </span>
-            <span class="card-face card-back" aria-hidden="true">
-              <img src="./back.png" width="2880" height="4320" alt="Christmas card back: evergreen trees, a ‘Wishing you a Merry Christmas!’ greeting, and friends’ names." decoding="async" draggable="false">
-            </span>
+            <span class="card-face card-front" aria-hidden="false"><img src="./front.jpg" width="2160" height="3840" alt="Christmas card front: a tree of photographs of friends on a burgundy background, with the words ‘tis’ the season’." fetchpriority="high" decoding="async" draggable="false"></span>
+            <span class="card-face card-back" aria-hidden="true"><img src="./back.png" width="2880" height="4320" alt="Christmas card back: evergreen trees, a ‘Wishing you a Merry Christmas!’ greeting, and friends’ names." decoding="async" draggable="false"></span>
           </span>
         </button>
       </div>
-
-      <div class="envelope-pocket" aria-hidden="true">
-        <div class="fold fold-left"></div>
-        <div class="fold fold-right"></div>
-        <div class="fold fold-bottom"></div>
-        <div class="seal"><span>✧</span></div>
-      </div>
+      <div class="envelope-pocket" aria-hidden="true"><div class="fold fold-left"></div><div class="fold fold-right"></div><div class="fold fold-bottom"></div><span class="envelope-note">Just for you</span><span class="envelope-rule"></span></div>
+      <div class="flap-hinge" aria-hidden="true"><div class="flap-front"></div><div class="flap-back"></div></div>
+      <div class="seal" aria-hidden="true"><span class="seal-ring"><svg viewBox="0 0 40 40"><path d="m20 5 3.6 10.8H35l-9.2 6.7 3.5 10.8L20 26.6l-9.3 6.7 3.5-10.8L5 15.8h11.4Z"/></svg></span></div>
+      <div class="gold-dust" aria-hidden="true"></div>
       <button class="open-envelope" type="button" aria-label="Open your Christmas card"></button>
     </div>
-
-    <p class="flip-hint" aria-hidden="true">Tap the card to flip <span>↻</span></p>
+    <div class="opening-caption"><span class="tiny-star" aria-hidden="true">✧</span><p class="open-prompt">A small surprise, waiting inside.</p><span class="tap-label">Tap to open</span></div>
+    <div class="viewing-controls" hidden><p class="flip-hint" aria-hidden="true">Tap the card to turn it over <span>↻</span></p><button class="replay" type="button"><span aria-hidden="true">↶</span> Open it again</button></div>
     <p class="status sr-only" role="status" aria-live="polite"></p>
     <noscript><p class="no-script">Enable JavaScript to open your card, or view the <a href="./front.jpg">front</a> and <a href="./back.png">back</a>.</p></noscript>
   </main>
