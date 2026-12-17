@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Christmas Card For You 🎄</title>
+  <meta name="description" content="Wishing you a Merry Christmas!">
+  <meta name="theme-color" content="#350d18">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Christmas Card For You 🎄">
+  <meta property="og:description" content="Wishing you a Merry Christmas!">
+  <meta property="og:image" content="./front.jpg">
+  <meta property="og:image:alt" content="The front of your Christmas card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Christmas Card For You 🎄">
+  <meta name="twitter:description" content="Wishing you a Merry Christmas!">
+  <meta name="twitter:image" content="./front.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="./front.jpg">
+  <link rel="preload" as="image" href="./back.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main class="experience" data-state="closed">
+    <header class="invitation">
+      <span class="ornament" aria-hidden="true">✧</span>
+      <h1>A Christmas card for you</h1>
+      <p>Tap to open.</p>
+    </header>
+
+    <div class="scene">
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope-lining"></div>
+        <div class="envelope-flap"></div>
+      </div>
+
+      <div class="card-lift">
+        <button class="card" type="button" aria-label="Show the back of the Christmas card" aria-hidden="true" disabled>
+          <span class="card-turn">
+            <span class="card-face card-front" aria-hidden="false">
+              <img src="./front.jpg" width="2160" height="3840" alt="Christmas card front: a tree of photographs of friends on a burgundy background, with the words ‘tis’ the season’." fetchpriority="high" decoding="async" draggable="false">
+            </span>
+            <span class="card-face card-back" aria-hidden="true">
+              <img src="./back.png" width="2880" height="4320" alt="Christmas card back: evergreen trees, a ‘Wishing you a Merry Christmas!’ greeting, and friends’ names." decoding="async" draggable="false">
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="envelope-pocket" aria-hidden="true">
+        <div class="fold fold-left"></div>
+        <div class="fold fold-right"></div>
+        <div class="fold fold-bottom"></div>
+        <div class="seal"><span>✧</span></div>
+      </div>
+      <button class="open-envelope" type="button" aria-label="Open your Christmas card"></button>
+    </div>
+
+    <p class="flip-hint" aria-hidden="true">Tap the card to flip <span>↻</span></p>
+    <p class="status sr-only" role="status" aria-live="polite"></p>
+    <noscript><p class="no-script">Enable JavaScript to open your card, or view the <a href="./front.jpg">front</a> and <a href="./back.png">back</a>.</p></noscript>
+  </main>
+</body>
+</html>
