@@ -16,6 +16,9 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let state = 'closed';
 let openingTimer;
 let flipped = false;
+let flipping = false;
+let flipTimer;
+const flipControl = document.querySelector('.flip-control');
 
 // Fetch and decode the original artwork once, including the hidden back face.
 const artworkReady = Promise.all([...card.querySelectorAll('img')].map(async (img) => {
@@ -34,11 +37,12 @@ function finishOpening() {
   if (state !== 'opening') return;
   clearTimeout(openingTimer);
   setState('open');
-  card.disabled = false;
+  card.inert = false;
   card.removeAttribute('aria-hidden');
   controls.hidden = false;
-  status.textContent = 'Card opened. Front showing. Press Enter or Space on the card to flip it.';
-  card.focus({ preventScroll: true });
+  status.textContent = 'Card opened. Tap a photo to relive the memory, or use Flip card.';
+  syncHotspots();
+  document.querySelector('.photo-hotspots a').focus({ preventScroll: true });
 }
 opener.addEventListener('click', async () => {
   if (state !== 'closed') return;
@@ -71,19 +75,34 @@ function showSide(isBack) {
   card.classList.toggle('is-flipped', flipped);
   front.setAttribute('aria-hidden', String(flipped));
   back.setAttribute('aria-hidden', String(!flipped));
-  card.setAttribute('aria-label', `Show the ${flipped ? 'front' : 'back'} of the Christmas card`);
+  flipControl.setAttribute('aria-label', `Show the ${flipped ? 'front' : 'back'} of the card`);
+  document.querySelector('.album-hint').classList.toggle('hint-hidden', flipped);
+  syncHotspots();
 }
-card.addEventListener('click', () => {
-  if (state !== 'open') return;
+function finishFlip() {
+  if (!flipping) return;
+  clearTimeout(flipTimer);
+  flipping = false;
+  flipControl.removeAttribute('aria-disabled');
+  syncHotspots();
+}
+flipControl.addEventListener('click', () => {
+  if (state !== 'open' || flipping || document.querySelector('.photo-viewer').open) return;
+  flipping = true;
+  flipControl.setAttribute('aria-disabled', 'true');
   showSide(!flipped);
-  experience.classList.add('has-flipped');
   status.textContent = `${flipped ? 'Back' : 'Front'} of the card showing.`;
+  if (motion.matches) finishFlip();
+  else flipTimer = setTimeout(finishFlip, 1100);
+});
+document.querySelector('.card-turn').addEventListener('transitionend', event => {
+  if (event.propertyName === 'transform') finishFlip();
 });
 replay.addEventListener('click', () => {
-  if (state !== 'open') return;
+  if (state !== 'open' || flipping || document.querySelector('.photo-viewer').open) return;
   clearTimeout(openingTimer);
   setState('closed');
-  card.disabled = true;
+  card.inert = true;
   card.setAttribute('aria-hidden', 'true');
   // Reset the hidden card without leaving a half-finished flip on the next reveal.
   const turn = document.querySelector('.card-turn');
@@ -93,6 +112,7 @@ replay.addEventListener('click', () => {
   turn.style.transition = '';
   experience.classList.remove('has-flipped');
   controls.hidden = true;
+  syncHotspots();
   invitation.removeAttribute('aria-hidden');
   document.querySelector('.opening-caption').removeAttribute('aria-hidden');
   prompt.textContent = 'A small surprise, waiting inside.';
@@ -156,6 +176,7 @@ for (let i = 0; i < 18; i++) {
 function updateMotion() {
   snow.replaceChildren();
   if (motion.matches) {
+    if (flipping) finishFlip();
     if (state === 'opening') finishOpening();
     return;
   }
